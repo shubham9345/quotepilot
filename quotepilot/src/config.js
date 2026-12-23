@@ -1,0 +1,5 @@
+const { DATABASE_URL, ADMIN_USER, ADMIN_PASS, MCP_SECRET, PORT = 3000 } = process.env;
+if (!DATABASE_URL || !ADMIN_USER || !ADMIN_PASS || !MCP_SECRET) throw new Error("Set DATABASE_URL, ADMIN_USER, ADMIN_PASS, MCP_SECRET");
+const BASE_URL = process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`;
+
+export { DATABASE_URL, ADMIN_USER, ADMIN_PASS, MCP_SECRET, PORT, BASE_URL };
