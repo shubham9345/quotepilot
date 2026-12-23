@@ -15,6 +15,11 @@ button{font:inherit;padding:10px 20px;margin:8px 8px 0 0;border:2px solid #1f3f8
 button.alt{background:#fff;color:#1f3f8f}.total{font-size:1.6rem;text-align:right}
 .status{display:inline-block;border:2px solid;padding:0 8px;text-transform:capitalize}
 .accepted{color:#17713d}.rejected{color:#a82b2b}.pending{color:#8a5a00}
+@media print{
+  body{background:#fff}
+  main{margin:0;max-width:none;padding:0;border:0}
+  .noprint{display:none}
+}
 </style><main>${body}</main>`;
 
 const totalBlock = q => {
@@ -29,7 +34,8 @@ export const customerPage = q => layout(q.title, `<h1>${esc(q.title)}</h1><p>Pre
 ${q.items.map(i => `<tr><td>${esc(i.description)}</td><td class="n">${i.qty}</td><td class="n">${money(i.rate)}</td><td class="n">${money(i.qty * i.rate)}</td></tr>`).join("")}</table></div>
 ${totalBlock(q)}<p style="white-space:pre-wrap">${esc(q.notes)}</p>
 ${q.status === "pending" ? `<form method="post"><input type="hidden" name="version" value="${q.version}">
-<button name="answer" value="accepted">Accept quotation</button><button class="alt" name="answer" value="rejected">Reject quotation</button></form>` : ""}`);
+<button name="answer" value="accepted">Accept quotation</button><button class="alt" name="answer" value="rejected">Reject quotation</button></form>` : ""}
+${q.status === "accepted" ? `<button class="noprint" onclick="window.print()">Download PDF</button>` : ""}`);
 
 export const dashboardPage = quotes => {
   const count = s => quotes.filter(q => q.status === s).length;
